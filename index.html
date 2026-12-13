@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIOT &amp; RIGOR — Break The Cage | Next Gen Initiative</title>
+  <meta name="description" content="Riot & Rigor (R&R) is the parallel 'break the cage' educational and societal reform movement under the Next Gen Initiative (NGI). Question everything. Build from first principles." />
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Technical/Blueprint) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Design Tokens Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0C0D0F',
+            charcoal: '#14161A',
+            graphite: '#22252C',
+            chalk: '#F4F1EA',
+            paper: '#EAE5D9',
+            riot: '#E63926',
+            'riot-dark': '#B82515',
+            rigor: '#2563EB',
+            'rigor-cyan': '#38BDF8',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CORE ARCHITECTURAL STYLES & MOVEMENT MOTION SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0C0D0F;
+      --bg-chalk: #F4F1EA;
+      --accent-riot: #E63926;
+      --accent-rigor: #38BDF8;
+      --grid-line-dark: rgba(244, 241, 234, 0.08);
+      --grid-line-light: rgba(12, 13, 15, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--bg-chalk);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Selection */
+    ::selection {
+      background-color: #E63926;
+      color: #F4F1EA;
+    }
+
+    /* Subtle Architectural Blueprint Grid Background */
+    .bg-blueprint-dark {
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 234, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .bg-blueprint-light {
+      background-image:
+        linear-gradient(to right, rgba(12, 13, 15, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 13, 15, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Kinetic Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Utility Classes */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Mechanical R&R Emblem Stage Transitions */
+    .emblem-part {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Brutalist Hard Shadow Hover Effect */
+    .brutal-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0px #F4F1EA;
+    }
+    .brutal-btn:active {
+      transform: translate(0px, 0px);
+      box-shadow: 0px 0px 0px #F4F1EA;
+    }
+
+    .brutal-btn-dark:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0px #E63926;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0D0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C303A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E63926;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-chalk selection:bg-riot selection:text-chalk">
+
+  <!-- ========================================================================
+       1. STICKY ARCHITECTURAL NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-chalk/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Identity & NGI Track Tag -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Compact SVG R&R Monogram -->
+        <div class="w-10 h-10 rounded bg-chalk text-obsidian flex items-center justify-center border border-chalk group-hover:bg-riot group-hover:text-chalk group-hover:border-riot transition-colors duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 33V7H19C22.866 7 26 10.134 26 14C26 17.866 22.866 21 19 21H7" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
+            <path d="M18 21L27 33" stroke="#E63926" class="group-hover:stroke-chalk transition-colors" stroke-width="3.5" stroke-linecap="square"/>
+            <circle cx="31" cy="11" r="3" fill="#2563EB" class="group-hover:fill-chalk transition-colors"/>
+            <path d="M31 18V33" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-tight text-base sm:text-lg leading-none text-chalk">
+            RIOT <span class="text-riot">&amp;</span> RIGOR
+          </span>
+          <span class="font-mono text-[10px] sm:text-xs tracking-widest text-chalk/60 uppercase mt-1">
+            NGI // PARALLEL TRACK 01
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs uppercase tracking-wider text-chalk/80">
+        <a href="#diagnosis" class="hover:text-riot transition-colors py-2">01. The Cage</a>
+        <a href="#dual-engine" class="hover:text-riot transition-colors py-2">02. Dual Engine</a>
+        <a href="#manifesto" class="hover:text-riot transition-colors py-2">03. Manifesto</a>
+        <a href="#ecosystem" class="hover:text-riot transition-colors py-2">04. NGI Ecosystem</a>
+        <a href="#join" class="hover:text-riot transition-colors py-2">05. Pledge</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#join" class="brutal-btn bg-riot text-chalk font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2.5 sm:px-5 sm:py-3 rounded border border-riot">
+          Break The Cage
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded border border-chalk/25 text-chalk hover:border-riot hover:text-riot transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 6l12 12M6 18L18 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-chalk/15 px-4 py-5 space-y-3 font-mono text-xs uppercase tracking-wider">
+      <a href="#diagnosis" class="mobile-nav-link block py-2.5 px-3 rounded hover:bg-obsidian text-chalk/90">01 // The Cage Diagnosis</a>
+      <a href="#dual-engine" class="mobile-nav-link block py-2.5 px-3 rounded hover:bg-obsidian text-chalk/90">02 // The Dual Engine</a>
+      <a href="#manifesto" class="mobile-nav-link block py-2.5 px-3 rounded hover:bg-obsidian text-chalk/90">03 // Five Core Theses</a>
+      <a href="#ecosystem" class="mobile-nav-link block py-2.5 px-3 rounded hover:bg-obsidian text-chalk/90">04 // NGI Parallel Architecture</a>
+      <a href="#join" class="mobile-nav-link block py-2.5 px-3 rounded bg-riot/15 text-riot font-bold">05 // Sign The Manifesto</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION WITH INTERACTIVE PHYSICS GRID & 9-STAGE R&R REVEAL
+       ======================================================================== -->
+  <section id="top" class="relative min-h-[92vh] flex flex-col justify-between border-b border-chalk/15 overflow-hidden">
+    <!-- Interactive Mouse-Reactive Blueprint Canvas -->
+    <canvas id="hero-grid-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+    <!-- Top Metadata Strip -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-chalk/15 pb-4 font-mono text-[11px] sm:text-xs text-chalk/70 uppercase tracking-widest">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-riot animate-pulse"></span>
+          <span>STATUS: ACTIVE DISRUPTION // BALTISTAN &rarr; PAKISTAN &rarr; GLOBAL</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>COORD: 35.2979° N, 75.6337° E</span>
+          <span class="hidden sm:inline text-rigor-cyan">[FIRST-PRINCIPLES ENGINE]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Hero Grid -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Manifesto Headline & Narrative -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-charcoal border border-chalk/20 font-mono text-xs text-rigor-cyan uppercase tracking-wider">
+            <span>Next Gen Initiative</span>
+            <span class="text-chalk/40">/</span>
+            <span class="text-chalk">Immediate Catalyst Track</span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.98] uppercase">
+            <span class="block text-riot">Riot</span>
+            <span class="block text-chalk">Against Conformity.</span>
+            <span class="block text-rigor-cyan mt-2">Rigor</span>
+            <span class="block text-chalk">In First Principles.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-chalk/80 max-w-2xl leading-relaxed font-normal">
+            We don't wait decades for broken systems to reform themselves. <strong class="text-chalk font-semibold">Riot &amp; Rigor</strong> is the parallel <span class="text-riot font-mono font-medium">"break the cage"</span> movement dismantling rote memorization, hollow authority, and inherited stagnation—replacing passive obedience with empirical inquiry and fearless questioning right now.
+          </p>
+
+          <!-- Primary CTA Cluster -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#join" class="brutal-btn bg-riot text-chalk font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded border border-riot inline-flex items-center gap-3">
+              <span>Join The Movement</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-width="2.5" d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#manifesto" class="brutal-btn-dark bg-charcoal text-chalk font-mono font-medium text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded border border-chalk/30 hover:border-chalk inline-flex items-center gap-2">
+              <span>Read The 5 Theses</span>
+            </a>
+          </div>
+
+          <!-- Quick Proof Points -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-chalk/15 max-w-xl">
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-chalk">0%</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-chalk/60 mt-1">Rote Tolerance</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-riot">100%</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-chalk/60 mt-1">First Principles</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-rigor-cyan">NOW</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-chalk/60 mt-1">Parallel Execution</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 9-Stage Mechanical R&R Emblem -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-md bg-charcoal/90 backdrop-blur-md border border-chalk/20 rounded-xl p-6 sm:p-8 shadow-2xl relative">
+            <!-- Corner Blueprint Markers -->
+            <div class="flex items-center justify-between font-mono text-[11px] text-chalk/60 mb-4">
+              <span>FIG 1.0 // STRUCTURAL LIBERATION</span>
+              <span id="stage-readout" class="text-rigor-cyan font-bold">STAGE 09 / 09</span>
+            </div>
+
+            <!-- Interactive SVG Emblem Container -->
+            <div id="emblem-interactive-box" class="relative aspect-square w-full bg-obsidian rounded-lg border border-chalk/15 flex items-center justify-center p-6 cursor-pointer group overflow-hidden" title="Click or scrub slider to step through the 9-stage structural transformation">
+              <svg id="rr-emblem-svg" class="w-full h-full max-w-[260px] max-h-[260px]" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stage 1: Outer Calibration Frame -->
+                <rect id="stage-1" class="emblem-part" x="16" y="16" width="208" height="208" rx="8" stroke="rgba(244,241,234,0.25)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                
+                <!-- Stage 2: Crosshair Axes -->
+                <g id="stage-2" class="emblem-part">
+                  <line x1="120" y1="8" x2="120" y2="232" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+                  <line x1="8" y1="120" x2="232" y2="120" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+                </g>
+
+                <!-- Stage 3: The Rigid Cage (Broken/Shattered Bars) -->
+                <g id="stage-3" class="emblem-part">
+                  <rect x="44" y="44" width="152" height="152" stroke="rgba(244,241,234,0.2)" stroke-width="2"/>
+                  <!-- Shattered gap markers -->
+                  <line x1="108" y1="44" x2="132" y2="44" stroke="#0C0D0F" stroke-width="6"/>
+                  <line x1="196" y1="108" x2="196" y2="132" stroke="#0C0D0F" stroke-width="6"/>
+                </g>
+
+                <!-- Stage 4: Vertical Pillar of Rigor -->
+                <rect id="stage-4" class="emblem-part" x="62" y="54" width="16" height="132" fill="#F4F1EA"/>
+
+                <!-- Stage 5: Upper Structural Loop (Logic Arc) -->
+                <path id="stage-5" class="emblem-part" d="M78 62H124C144.987 62 162 79.0132 162 100C162 120.987 144.987 138 124 138H78" stroke="#F4F1EA" stroke-width="16" stroke-linecap="square"/>
+
+                <!-- Stage 6: The Riot Fracture Slash (Breaking out of the box) -->
+                <path id="stage-6" class="emblem-part" d="M114 126L182 194" stroke="#E63926" stroke-width="18" stroke-linecap="square"/>
+
+                <!-- Stage 7: Secondary Rigor Counter-Beam -->
+                <path id="stage-7" class="emblem-part" d="M148 54H186V116" stroke="#38BDF8" stroke-width="10" stroke-linecap="square"/>
+
+                <!-- Stage 8: Empirical Node / Fulcrum Point -->
+                <circle id="stage-8" class="emblem-part" cx="186" cy="144" r="10" fill="#38BDF8"/>
+
+                <!-- Stage 9: Precision Corner Locks -->
+                <g id="stage-9" class="emblem-part">
+                  <path d="M24 42V24H42" stroke="#E63926" stroke-width="3"/>
+                  <path d="M216 198V216H198" stroke="#38BDF8" stroke-width="3"/>
+                </g>
+              </svg>
+
+              <!-- Interactive Hint Overlay -->
+              <div class="absolute bottom-3 right-3 bg-charcoal/90 border border-chalk/20 px-2.5 py-1 rounded font-mono text-[10px] text-chalk/70 group-hover:text-chalk transition-colors">
+                CLICK TO STEP STAGE
+              </div>
+            </div>
+
+            <!-- Interactive 9-Stage Scrubber Control -->
+            <div class="mt-5 space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="stage-slider" class="text-chalk/70">9-STAGE REVEAL SEQUENCE</label>
+                <span id="stage-label" class="text-riot font-semibold">COMPLETE SYNTHESIS</span>
+              </div>
+              <input id="stage-slider" type="range" min="1" max="9" value="9" class="w-full accent-riot bg-obsidian h-2 rounded-lg cursor-pointer" />
+              <div class="flex justify-between font-mono text-[10px] text-chalk/40">
+                <span>01.GRID</span>
+                <span>03.CAGE</span>
+                <span>06.RIOT</span>
+                <span>09.RIGOR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Kinetic Manifesto Ticker -->
+    <div class="relative z-10 bg-riot text-chalk border-t border-b border-chalk/20 py-3.5 overflow-hidden select-none">
+      <div class="animate-marquee font-mono font-bold text-xs sm:text-sm uppercase tracking-widest flex items-center gap-8">
+        <span>QUESTION EVERYTHING</span>
+        <span>&#9632;</span>
+        <span>MEMORIZE NOTHING</span>
+        <span>&#9632;</span>
+        <span>BREAK THE CAGE</span>
+        <span>&#9632;</span>
+        <span>BUILD FROM FIRST PRINCIPLES</span>
+        <span>&#9632;</span>
+        <span>LOGIC OVER AUTHORITY</span>
+        <span>&#9632;</span>
+        <span>DISRUPT ROTE CONFORMITY</span>
+        <span>&#9632;</span>
+        <!-- Duplicated seamlessly for infinite loop -->
+        <span>QUESTION EVERYTHING</span>
+        <span>&#9632;</span>
+        <span>MEMORIZE NOTHING</span>
+        <span>&#9632;</span>
+        <span>BREAK THE CAGE</span>
+        <span>&#9632;</span>
+        <span>BUILD FROM FIRST PRINCIPLES</span>
+        <span>&#9632;</span>
+        <span>LOGIC OVER AUTHORITY</span>
+        <span>&#9632;</span>
+        <span>DISRUPT ROTE CONFORMITY</span>
+        <span>&#9632;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. THE DIAGNOSIS: INTERACTIVE "THE CAGE" VS. "UNBOUND MIND" MATRIX
+       ======================================================================== -->
+  <section id="diagnosis" class="py-20 sm:py-28 bg-chalk text-obsidian bg-blueprint-light border-b border-obsidian/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl reveal-up">
+        <div class="font-mono text-xs uppercase tracking-widest text-riot font-bold mb-3">
+          01 // THE DIAGNOSIS
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-tight uppercase">
+          Why We Call It <span class="underline decoration-riot decoration-4 underline-offset-4">The Cage</span>.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-obsidian/80 leading-relaxed">
+          Across classrooms, institutions, and communities, young minds are trained to repeat answers they never questioned, fear mistakes more than ignorance, and mistake obedience for intelligence. Inspect the contrast below.
+        </p>
+      </div>
+
+      <!-- Interactive Mode Switcher (Mobile & Desktop friendly) -->
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 bg-paper p-3 rounded-xl border border-obsidian/15 reveal-up">
+        <div class="font-mono text-xs uppercase tracking-wider text-obsidian/70 px-2">
+          SELECT DIMENSION TO INSPECT:
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Comparison Dimensions">
+          <button type="button" data-dim="questioning" class="dim-tab active-dim px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-obsidian text-chalk transition-all">
+            01. Questioning
+          </button>
+          <button type="button" data-dim="knowledge" class="dim-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-chalk text-obsidian border border-obsidian/20 hover:border-obsidian transition-all">
+            02. Knowledge
+          </button>
+          <button type="button" data-dim="failure" class="dim-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-chalk text-obsidian border border-obsidian/20 hover:border-obsidian transition-all">
+            03. Failure
+          </button>
+          <button type="button" data-dim="agency" class="dim-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-chalk text-obsidian border border-obsidian/20 hover:border-obsidian transition-all">
+            04. Agency
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Comparison Plates -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 reveal-up delay-100">
+        
+        <!-- Left Plate: THE CAGE -->
+        <div class="bg-obsidian text-chalk rounded-xl p-6 sm:p-10 border-2 border-obsidian shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-chalk/15 pb-4 mb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-chalk/60">STATUS QUO // SYSTEM DEFAULT</span>
+            <span class="px-2.5 py-1 rounded bg-chalk/10 font-mono text-xs text-chalk/80">THE CAGE</span>
+          </div>
+
+          <h3 id="cage-title" class="font-display font-bold text-2xl sm:text-3xl text-chalk/90 uppercase">
+            "Don't Ask Why—Just Memorize It For The Exam."
+          </h3>
+
+          <p id="cage-desc" class="mt-4 text-chalk/70 text-base leading-relaxed">
+            Curiosity is treated as an interruption. Students are rewarded for parroting textbook definitions word-for-word while fundamental contradictions go unexamined.
+          </p>
+
+          <div class="mt-8 pt-6 border-t border-chalk/15 flex items-center justify-between font-mono text-xs text-chalk/50">
+            <span>OUTCOME: PASSIVE CONFORMITY</span>
+            <span>[LOCKED]</span>
+          </div>
+        </div>
+
+        <!-- Right Plate: RIOT & RIGOR -->
+        <div class="bg-chalk text-obsidian rounded-xl p-6 sm:p-10 border-2 border-riot shadow-[8px_8px_0px_#0C0D0F] relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-obsidian/15 pb-4 mb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-riot font-bold">R&amp;R INTERVENTION // UNBOUND</span>
+            <span class="px-2.5 py-1 rounded bg-riot text-chalk font-mono text-xs font-bold">RIOT &amp; RIGOR</span>
+          </div>
+
+          <h3 id="unbound-title" class="font-display font-bold text-2xl sm:text-3xl text-obsidian uppercase">
+            "Dismantle Every Assumption Until Only Truth Remains."
+          </h3>
+
+          <p id="unbound-desc" class="mt-4 text-obsidian/80 text-base leading-relaxed">
+            A question is more valuable than an unverified answer. Learners interrogate premises, test claims against evidence, and refuse to accept "because that's how it's always been done."
+          </p>
+
+          <div class="mt-8 pt-6 border-t border-obsidian/15 flex items-center justify-between font-mono text-xs font-bold text-rigor">
+            <span>OUTCOME: INDEPENDENT REASONING</span>
+            <span>[UNLOCKED]</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. THE DUAL ENGINE: RIOT + RIGOR ARCHITECTURE
+       ======================================================================== -->
+  <section id="dual-engine" class="py-20 sm:py-28 bg-obsidian text-chalk bg-blueprint-dark border-b border-chalk/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto reveal-up">
+        <div class="font-mono text-xs uppercase tracking-widest text-rigor-cyan mb-3">
+          02 // THE DUAL ENGINE
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
+          Disruption Without Discipline Is Noise. <br class="hidden sm:inline" />
+          Discipline Without Disruption Is Obedience.
+        </h2>
+        <p class="mt-4 text-chalk/75 text-base sm:text-lg">
+          Riot &amp; Rigor fuses two opposing forces into a single operating system for intellectual and civic renewal.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- ENGINE 01: RIOT -->
+        <div class="bg-charcoal rounded-xl border border-riot/40 p-8 sm:p-10 flex flex-col justify-between reveal-up hover:border-riot transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-riot/15 text-riot border border-riot/30 font-bold">
+                FORCE 01 // CATALYST
+              </span>
+              <svg class="w-8 h-8 text-riot" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display font-bold text-4xl sm:text-5xl text-riot uppercase tracking-tight">
+              RIOT
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-widest text-chalk/60 mt-2">
+              THE REFUSAL TO SLEEPWALK
+            </p>
+
+            <p class="mt-6 text-chalk/85 text-base leading-relaxed">
+              Not chaos in the streets—an intellectual uprising against stale dogma, rote learning factories, and inherited fatalism. <strong class="text-chalk">Riot</strong> is the courage to look at a broken educational or social norm and say: <em>"This does not make sense, and we will not pretend it does."</em>
+            </p>
+
+            <ul class="mt-6 space-y-3 font-mono text-xs text-chalk/80 border-t border-chalk/10 pt-6">
+              <li class="flex items-start gap-2.5">
+                <span class="text-riot font-bold">[+]</span>
+                <span>Challenges prestige-without-competence &amp; degree-chasing</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-riot font-bold">[+]</span>
+                <span>Exposes blind imitation and unexamined social taboos</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-riot font-bold">[+]</span>
+                <span>Creates immediate friction against passive classroom compliance</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ENGINE 02: RIGOR -->
+        <div class="bg-charcoal rounded-xl border border-rigor-cyan/40 p-8 sm:p-10 flex flex-col justify-between reveal-up delay-100 hover:border-rigor-cyan transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-rigor-cyan/15 text-rigor-cyan border border-rigor-cyan/30 font-bold">
+                FORCE 02 // ARCHITECTURE
+              </span>
+              <svg class="w-8 h-8 text-rigor-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-width="2" d="M4 7h16M4 12h10M4 17h16M18 10l3 2-3 2"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display font-bold text-4xl sm:text-5xl text-rigor-cyan uppercase tracking-tight">
+              RIGOR
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-widest text-chalk/60 mt-2">
+              FIRST-PRINCIPLES PRECISION
+            </p>
+
+            <p class="mt-6 text-chalk/85 text-base leading-relaxed">
+              Rebellion without method collapses into empty slogans. <strong class="text-chalk">Rigor</strong> demands that every dismantled assumption be replaced with verifiable logic, scientific testing, clear writing, and disciplined craft. If you tear down a weak wall, you must know how to pour concrete.
+            </p>
+
+            <ul class="mt-6 space-y-3 font-mono text-xs text-chalk/80 border-t border-chalk/10 pt-6">
+              <li class="flex items-start gap-2.5">
+                <span class="text-rigor-cyan font-bold">[+]</span>
+                <span>Strips problems down to fundamental physical &amp; logical truths</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-rigor-cyan font-bold">[+]</span>
+                <span>Values reproducible proof and working prototypes over rhetoric</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-rigor-cyan font-bold">[+]</span>
+                <span>Builds self-reliant builders across Baltistan, Pakistan &amp; beyond</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. THE MANIFESTO: 5 INTERACTIVE THESIS PLATES
+       ======================================================================== -->
+  <section id="manifesto" class="py-20 sm:py-28 bg-chalk text-obsidian border-b border-obsidian/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-obsidian pb-6 reveal-up">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-riot font-bold mb-2">
+            03 // FOUNDATIONAL CHARTER
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
+            The Five Theses
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-obsidian/70 uppercase">
+          DOC ID: RR-MANIFESTO-V1.0
+        </div>
+      </div>
+
+      <!-- Accordion / Expandable Thesis List -->
+      <div class="mt-8 divide-y divide-obsidian/20 border-b border-obsidian/20 reveal-up">
+        
+        <!-- Thesis 01 -->
+        <div class="thesis-item py-6">
+          <button type="button" class="thesis-trigger w-full text-left flex items-start sm:items-center justify-between gap-4 group focus:outline-none">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base font-bold text-riot">01</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-riot transition-colors">
+                Rote Memorization Is Intellectual Sabotage
+              </h3>
+            </div>
+            <span class="thesis-icon font-mono text-xl font-bold text-obsidian group-hover:text-riot transition-transform duration-200">+</span>
+          </button>
+          <div class="thesis-body hidden pl-8 sm:pl-11 pr-4 pt-4 text-obsidian/80 text-base leading-relaxed">
+            Training a human mind to store and regurgitate unexamined text turns potential scientists, engineers, and thinkers into obsolete storage drives. Under our <strong class="text-obsidian">EdRiot</strong> pedagogical framework, no concept is considered learned unless a student can explain why it works, break it, and derive it from scratch.
+          </div>
+        </div>
+
+        <!-- Thesis 02 -->
+        <div class="thesis-item py-6">
+          <button type="button" class="thesis-trigger w-full text-left flex items-start sm:items-center justify-between gap-4 group focus:outline-none">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base font-bold text-riot">02</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-riot transition-colors">
+                Authority Must Earn Consent Through Logic
+              </h3>
+            </div>
+            <span class="thesis-icon font-mono text-xl font-bold text-obsidian group-hover:text-riot transition-transform duration-200">+</span>
+          </button>
+          <div class="thesis-body hidden pl-8 sm:pl-11 pr-4 pt-4 text-obsidian/80 text-base leading-relaxed">
+            Whether in a classroom, a textbook, or a community council, titles do not make an argument true. Respect for elders and teachers is real—blind surrender of critical judgment is not. Every claim is open to respectful, rigorous cross-examination.
+          </div>
+        </div>
+
+        <!-- Thesis 03 -->
+        <div class="thesis-item py-6">
+          <button type="button" class="thesis-trigger w-full text-left flex items-start sm:items-center justify-between gap-4 group focus:outline-none">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base font-bold text-riot">03</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-riot transition-colors">
+                Start Now—Do Not Wait For Permission
+              </h3>
+            </div>
+            <span class="thesis-icon font-mono text-xl font-bold text-obsidian group-hover:text-riot transition-transform duration-200">+</span>
+          </button>
+          <div class="thesis-body hidden pl-8 sm:pl-11 pr-4 pt-4 text-obsidian/80 text-base leading-relaxed">
+            Waiting for top-down bureaucratic reform wastes entire generations. Riot &amp; Rigor operates as an immediate parallel track—activating study circles, open-source curricula, critical debates, and local workshops today while younger cohorts grow through the Next Gen Initiative.
+          </div>
+        </div>
+
+        <!-- Thesis 04 -->
+        <div class="thesis-item py-6">
+          <button type="button" class="thesis-trigger w-full text-left flex items-start sm:items-center justify-between gap-4 group focus:outline-none">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base font-bold text-riot">04</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-riot transition-colors">
+                Geography Is Never An Excuse For Mediocrity
+              </h3>
+            </div>
+            <span class="thesis-icon font-mono text-xl font-bold text-obsidian group-hover:text-riot transition-transform duration-200">+</span>
+          </button>
+          <div class="thesis-body hidden pl-8 sm:pl-11 pr-4 pt-4 text-obsidian/80 text-base leading-relaxed">
+            Born from the realities of Baltistan and Pakistan, we reject the mindset that remote or underserved regions must settle for second-hand knowledge. First-principles thinking and open technical rigor level the field anywhere on earth.
+          </div>
+        </div>
+
+        <!-- Thesis 05 -->
+        <div class="thesis-item py-6">
+          <button type="button" class="thesis-trigger w-full text-left flex items-start sm:items-center justify-between gap-4 group focus:outline-none">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-sm sm:text-base font-bold text-riot">05</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-riot transition-colors">
+                Proof Lives In What You Can Build &amp; Defend
+              </h3>
+            </div>
+            <span class="thesis-icon font-mono text-xl font-bold text-obsidian group-hover:text-riot transition-transform duration-200">+</span>
+          </button>
+          <div class="thesis-body hidden pl-8 sm:pl-11 pr-4 pt-4 text-obsidian/80 text-base leading-relaxed">
+            The ultimate test of a liberated mind is agency: the ability to analyze a real-world problem, model it honestly, and engineer a working solution without waiting to be told what step comes next.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. NEXT GEN INITIATIVE (NGI) PARALLEL ARCHITECTURE MAP
+       ======================================================================== -->
+  <section id="ecosystem" class="py-20 sm:py-28 bg-obsidian text-chalk bg-blueprint-dark border-b border-chalk/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl reveal-up">
+        <div class="font-mono text-xs uppercase tracking-widest text-rigor-cyan mb-3">
+          04 // SYSTEM ARCHITECTURE
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
+          How <span class="text-riot">Riot &amp; Rigor</span> Powers The Next Gen Initiative
+        </h2>
+        <p class="mt-4 text-chalk/75 text-base sm:text-lg leading-relaxed">
+          Riot &amp; Rigor is not a silo—it is the immediate, parallel cultural engine that breaks open the cage so our two developmental tracks can thrive across every stage of human growth.
+        </p>
+      </div>
+
+      <!-- Architectural Node Diagram -->
+      <div class="mt-12 bg-charcoal border border-chalk/20 rounded-xl p-6 sm:p-10 reveal-up">
+        
+        <!-- Umbrella Header -->
+        <div class="border border-chalk/25 bg-obsidian rounded-lg p-5 text-center">
+          <span class="font-mono text-xs uppercase tracking-widest text-chalk/60">OVERARCHING MOVEMENT &amp; INSTITUTIONAL UMBRELLA</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-chalk uppercase mt-1 tracking-wide">
+            NEXT GEN INITIATIVE (NGI)
+          </h3>
+        </div>
+
+        <!-- Connector Lines -->
+        <div class="hidden lg:grid grid-cols-3 gap-6 h-8">
+          <div class="border-r border-chalk/25"></div>
+          <div class="border-r border-chalk/25"></div>
+          <div></div>
+        </div>
+
+        <!-- Three Parallel & Overlapping Pillars -->
+        <div class="mt-6 lg:mt-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Pillar 1: RIOT & RIGOR (Active Highlight) -->
+          <div class="bg-obsidian border-2 border-riot rounded-xl p-6 relative shadow-[0_0_30px_rgba(230,57,38,0.15)]">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase mb-3">
+              <span class="text-riot font-bold">PARALLEL CATALYST TRACK</span>
+              <span class="px-2 py-0.5 bg-riot text-chalk rounded font-bold">YOU ARE HERE</span>
+            </div>
+            <h4 class="font-display font-bold text-2xl text-chalk uppercase">
+              Riot &amp; Rigor (R&amp;R)
+            </h4>
+            <p class="font-mono text-xs text-chalk/60 mt-1">IMMEDIATE // ALL AGES &amp; INSTITUTIONS</p>
+            <p class="mt-4 text-sm text-chalk/80 leading-relaxed">
+              The "break the cage" vanguard running right now. Dismantles rote culture, drives <strong class="text-chalk">EdRiot</strong> pedagogical reform, and sparks critical public discourse.
+            </p>
+            <div class="mt-5 pt-4 border-t border-chalk/15 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-charcoal text-riot border border-riot/30">EdRiot</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Critical Discourse</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">System Reform</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: CORE & CATALYST -->
+          <div class="bg-obsidian border border-chalk/20 rounded-xl p-6 hover:border-chalk/40 transition-colors">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase mb-3">
+              <span class="text-rigor-cyan font-bold">DEVELOPMENTAL TRACK 01</span>
+              <span class="text-chalk/50">AGES 5–10 (K–4)</span>
+            </div>
+            <h4 class="font-display font-bold text-2xl text-chalk uppercase">
+              Core &amp; Catalyst (C&amp;C)
+            </h4>
+            <p class="font-mono text-xs text-chalk/60 mt-1">YOUNG MINDS // EARLY DISCOVERY</p>
+            <p class="mt-4 text-sm text-chalk/80 leading-relaxed">
+              Protects innate childhood curiosity before rote habits calcify. Powered by <strong class="text-chalk">The Alliance</strong> school network and hands-on discovery modules.
+            </p>
+            <div class="mt-5 pt-4 border-t border-chalk/15 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Wildseeds</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Tinker &amp; Think</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Oddinary</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Lumora</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3: FRICTION & FORGE -->
+          <div class="bg-obsidian border border-chalk/20 rounded-xl p-6 hover:border-chalk/40 transition-colors">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase mb-3">
+              <span class="text-rigor-cyan font-bold">DEVELOPMENTAL TRACK 02</span>
+              <span class="text-chalk/50">AGES 7–16+ (OPEN-ENDED)</span>
+            </div>
+            <h4 class="font-display font-bold text-2xl text-chalk uppercase">
+              Friction &amp; Forge (F&amp;F)
+            </h4>
+            <p class="font-mono text-xs text-chalk/60 mt-1">APPLIED ENGINEERING // RE-ENGINEERING</p>
+            <p class="mt-4 text-sm text-chalk/80 leading-relaxed">
+              Confronts real-world technical problems and builds hands-on capability from Grade 2 continuously into advanced research and <strong class="text-chalk">NEXUS</strong> labs.
+            </p>
+            <div class="mt-5 pt-4 border-t border-chalk/15 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-charcoal text-rigor-cyan border border-rigor-cyan/30">NEXUS</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Re-Engineering</span>
+              <span class="px-2 py-1 rounded bg-charcoal text-chalk/80">Fabrication</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. MOVEMENT ACTION: INTERACTIVE FIELD CREDENTIAL & PLEDGE GENERATOR
+       ======================================================================== -->
+  <section id="join" class="py-20 sm:py-28 bg-chalk text-obsidian bg-blueprint-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left Column: Pledge Form -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="font-mono text-xs uppercase tracking-widest text-riot font-bold mb-3">
+            05 // TAKE YOUR STAND
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
+            Sign The Manifesto. <br />Generate Your Field Pass.
+          </h2>
+          <p class="mt-4 text-obsidian/80 text-base leading-relaxed">
+            Movements are built by individuals who refuse to stay silent. Issue your personalized <strong class="text-obsidian">Riot &amp; Rigor Field Credential</strong> below, share your serial pledge, or contribute directly to our open-source frameworks on GitHub.
+          </p>
+
+          <form id="pledge-form" class="mt-8 bg-paper border-2 border-obsidian rounded-xl p-6 sm:p-8 space-y-5 shadow-[6px_6px_0px_#0C0D0F]">
+            <div>
+              <label for="pledge-name" class="block font-mono text-xs font-bold uppercase tracking-wider text-obsidian mb-2">
+                01. FULL NAME OR HANDLE *
+              </label>
+              <input id="pledge-name" type="text" required maxlength="40" placeholder="e.g. Ali Hassan / @builder" class="w-full px-4 py-3 rounded-lg bg-chalk border border-obsidian/30 font-mono text-sm text-obsidian focus:outline-none focus:border-riot" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pledge-role" class="block font-mono text-xs font-bold uppercase tracking-wider text-obsidian mb-2">
+                  02. YOUR FRONT LINE *
+                </label>
+                <select id="pledge-role" class="w-full px-4 py-3 rounded-lg bg-chalk border border-obsidian/30 font-mono text-sm text-obsidian focus:outline-none focus:border-riot">
+                  <option value="STUDENT // UNLEARN & BUILD">Student</option>
+                  <option value="EDUCATOR // ED-RIOT VANGUARD">Educator / Mentor</option>
+                  <option value="BUILDER // FIRST PRINCIPLES">Engineer / Builder</option>
+                  <option value="ALLY // SYSTEM REFORMER">Parent / Institutional Ally</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pledge-location" class="block font-mono text-xs font-bold uppercase tracking-wider text-obsidian mb-2">
+                  03. CITY / REGION *
+                </label>
+                <input id="pledge-location" type="text" required maxlength="32" placeholder="e.g. Skardu, Baltistan" class="w-full px-4 py-3 rounded-lg bg-chalk border border-obsidian/30 font-mono text-sm text-obsidian focus:outline-none focus:border-riot" />
+              </div>
+            </div>
+
+            <div>
+              <label for="pledge-question" class="block font-mono text-xs font-bold uppercase tracking-wider text-obsidian mb-2">
+                04. ONE CAGE YOU ARE BREAKING (OPTIONAL)
+              </label>
+              <input id="pledge-question" type="text" maxlength="70" placeholder="e.g. Ending rote exam culture in my school" class="w-full px-4 py-3 rounded-lg bg-chalk border border-obsidian/30 font-mono text-sm text-obsidian focus:outline-none focus:border-riot" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="submit" class="brutal-btn-dark w-full sm:w-auto bg-obsidian text-chalk font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-lg border border-obsidian hover:bg-riot hover:border-riot transition-colors">
+                Issue Field Credential &rarr;
+              </button>
+              <button type="button" id="copy-pledge-btn" class="w-full sm:w-auto bg-chalk text-obsidian font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-4 rounded-lg border border-obsidian/30 hover:border-obsidian transition-colors">
+                Copy Pledge Text
+              </button>
+            </div>
+
+            <!-- Inline Feedback Banner (Replaces alert()) -->
+            <div id="pledge-feedback" class="hidden font-mono text-xs px-4 py-3 rounded-lg bg-obsidian text-rigor-cyan border border-obsidian">
+              Credential updated and copied to clipboard.
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Live Interactive R&R Field Credential Card -->
+        <div class="lg:col-span-6 reveal-up delay-100">
+          <div class="font-mono text-xs uppercase tracking-widest text-obsidian/60 mb-3 flex items-center justify-between">
+            <span>LIVE CREDENTIAL PREVIEW</span>
+            <span class="text-riot font-bold">VERIFIED MOVEMENT PASS</span>
+          </div>
+
+          <!-- The Printable/Downloadable Credential Card -->
+          <div id="credential-card" class="bg-obsidian text-chalk rounded-2xl p-6 sm:p-8 border-2 border-obsidian shadow-[10px_10px_0px_#E63926] relative overflow-hidden">
+            <!-- Subtle Grid Watermark -->
+            <div class="absolute inset-0 bg-blueprint-dark opacity-50 pointer-events-none"></div>
+
+            <div class="relative z-10">
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-4 border-b border-chalk/20 pb-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded bg-riot text-chalk flex items-center justify-center font-display font-bold text-lg">
+                    R&amp;R
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-lg tracking-tight uppercase">RIOT &amp; RIGOR</div>
+                    <div class="font-mono text-[11px] text-chalk/60 uppercase">NEXT GEN INITIATIVE // TRACK 01</div>
+                  </div>
+                </div>
+                <div class="text-right font-mono">
+                  <div class="text-[10px] text-chalk/50 uppercase">SERIAL NO.</div>
+                  <div id="card-serial" class="text-xs sm:text-sm font-bold text-rigor-cyan">RR-2026-0841</div>
+                </div>
+              </div>
+
+              <!-- Card Holder Identity -->
+              <div class="py-6 space-y-4">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-widest text-chalk/50">BEARER</div>
+                  <div id="card-name" class="font-display font-bold text-2xl sm:text-3xl text-chalk uppercase tracking-tight mt-0.5">
+                    UNBOUND THINKER
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-chalk/50">DIVISION</div>
+                    <div id="card-role" class="font-mono text-xs sm:text-sm text-riot font-bold mt-0.5">
+                      BUILDER // FIRST PRINCIPLES
+                    </div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-chalk/50">SECTOR</div>
+                    <div id="card-location" class="font-mono text-xs sm:text-sm text-chalk mt-0.5">
+                      BALTISTAN / PAKISTAN
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-charcoal/90 border border-chalk/15 rounded-lg p-3.5 mt-2">
+                  <div class="font-mono text-[10px] uppercase tracking-widest text-chalk/50">ACTIVE MANDATE</div>
+                  <div id="card-mandate" class="font-mono text-xs text-chalk/90 mt-1">
+                    "Question everything. Memorize nothing. Build from first principles."
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Footer Barcode & Status -->
+              <div class="pt-4 border-t border-chalk/20 flex items-center justify-between font-mono text-[11px] text-chalk/60">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-riot"></span>
+                  <span>STATUS: CAGE BROKEN</span>
+                </div>
+                <span>GITHUB.IO // OPEN MOVEMENT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Source / GitHub Repository Callout -->
+          <div class="mt-8 bg-obsidian text-chalk rounded-xl p-6 border border-obsidian flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-rigor-cyan uppercase font-bold">OPEN-SOURCE REFORM</div>
+              <p class="text-sm text-chalk/80 mt-1">
+                Fork our curriculum templates, EdRiot workshop guides, and local chapter playbooks directly on GitHub.
+              </p>
+            </div>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-chalk text-obsidian hover:bg-riot hover:text-chalk font-mono font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-lg transition-colors inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>Explore Repo</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. ARCHITECTURAL FOOTER & COLOPHON
+       ======================================================================== -->
+  <footer class="bg-obsidian text-chalk border-t border-chalk/15 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-chalk/15">
+        
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="font-display font-bold text-xl uppercase tracking-tight">
+              RIOT <span class="text-riot">&amp;</span> RIGOR
+            </span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-charcoal border border-chalk/20 text-chalk/70">
+              NGI // TRACK 01
+            </span>
+          </div>
+          <p class="text-sm text-chalk/65 max-w-md leading-relaxed">
+            An educational and societal reform movement challenging passive conformity and rote schooling through first-principles logic, empirical inquiry, and fearless questioning.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 font-mono text-xs">
+          <div class="text-chalk/40 uppercase tracking-wider mb-3">MOVEMENT MAP</div>
+          <ul class="space-y-2 text-chalk/80">
+            <li><a href="#diagnosis" class="hover:text-riot transition-colors">01. The Cage Diagnosis</a></li>
+            <li><a href="#dual-engine" class="hover:text-riot transition-colors">02. Riot &amp; Rigor Engine</a></li>
+            <li><a href="#manifesto" class="hover:text-riot transition-colors">03. Five Core Theses</a></li>
+            <li><a href="#ecosystem" class="hover:text-riot transition-colors">04. NGI Ecosystem</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 font-mono text-xs">
+          <div class="text-chalk/40 uppercase tracking-wider mb-3">NEXT GEN INITIATIVE</div>
+          <ul class="space-y-2 text-chalk/80">
+            <li class="text-riot font-bold">&bull; Riot &amp; Rigor (Parallel Track)</li>
+            <li>&bull; Core &amp; Catalyst (K–4 Young Minds)</li>
+            <li>&bull; Friction &amp; Forge (Ages 7–16+ Eng)</li>
+            <li>&bull; NEXUS &amp; The Alliance</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-chalk/50">
+        <div>
+          &copy; <span id="current-year"></span> RIOT &amp; RIGOR — NEXT GEN INITIATIVE. OPEN KNOWLEDGE LICENSE.
+        </div>
+        <div>
+          BUILT FOR STATIC DEPLOYMENT // GITHUB PAGES READY
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT: INTERACTIVITY, CANVAS PHYSICS & MOVEMENT TOOLS
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set dynamic copyright year
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE NAVIGATION TOGGLE
+         ---------------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      }
+
+      mobileBtn.addEventListener('click', toggleMobileMenu);
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. INTERACTIVE 9-STAGE R&R MECHANICAL EMBLEM REVEAL
+         ---------------------------------------------------------------------- */
+      const stageSlider = document.getElementById('stage-slider');
+      const stageReadout = document.getElementById('stage-readout');
+      const stageLabel = document.getElementById('stage-label');
+      const emblemBox = document.getElementById('emblem-interactive-box');
+
+      const stageDescriptions = {
+        1: '01. CALIBRATION FRAME',
+        2: '02. EMPIRICAL AXES',
+        3: '03. FRACTURING THE CAGE',
+        4: '04. PILLAR OF RIGOR',
+        5: '05. FIRST-PRINCIPLES LOOP',
+        6: '06. THE RIOT BREAKOUT',
+        7: '07. COUNTER-BEAM SUPPORT',
+        8: '08. VERIFIED FULCRUM',
+        9: '09. COMPLETE SYNTHESIS'
+      };
+
+      function updateEmblemStage(stageNum) {
+        const stage = parseInt(stageNum, 10);
+        stageReadout.textContent = `STAGE 0${stage} / 09`;
+        stageLabel.textContent = stageDescriptions[stage] || 'COMPLETE SYNTHESIS';
+
+        for (let i = 1; i <= 9; i++) {
+          const el = document.getElementById(`stage-${i}`);
+          if (!el) continue;
+
+          if (i <= stage) {
+            el.style.opacity = '1';
+            el.style.transform = 'scale(1) translate(0px, 0px)';
+          } else {
+            el.style.opacity = '0.08';
+            el.style.transform = 'scale(0.94) translate(0px, 6px)';
+          }
+        }
+      }
+
+      stageSlider.addEventListener('input', (e) => {
+        updateEmblemStage(e.target.value);
+      });
+
+      // Clicking the emblem box cycles smoothly through stages
+      emblemBox.addEventListener('click', () => {
+        let current = parseInt(stageSlider.value, 10);
+        let next = current >= 9 ? 1 : current + 1;
+        stageSlider.value = next;
+        updateEmblemStage(next);
+      });
+
+      // Initialize at full stage 9
+      updateEmblemStage(9);
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE "THE CAGE" VS "UNBOUND MIND" MATRIX TABS
+         ---------------------------------------------------------------------- */
+      const dimensionData = {
+        questioning: {
+          cageTitle: '"Don\'t Ask Why—Just Memorize It For The Exam."',
+          cageDesc: 'Curiosity is treated as an interruption. Students are rewarded for parroting textbook definitions word-for-word while fundamental contradictions go unexamined.',
+          unboundTitle: '"Dismantle Every Assumption Until Only Truth Remains."',
+          unboundDesc: 'A question is more valuable than an unverified answer. Learners interrogate premises, test claims against evidence, and refuse to accept "because that\'s how it\'s always been done."'
+        },
+        knowledge: {
+          cageTitle: '"Knowledge Is A Fixed Syllabus Handed Down From Above."',
+          cageDesc: 'Subjects are isolated into dead chapters to be forgotten the day after grading. Theory is detached from reality, leaving graduates helpless when facing unscripted problems.',
+          unboundTitle: '"Knowledge Is A Living Tool Rebuilt From First Principles."',
+          unboundDesc: 'Every law, equation, and social rule is traced back to its root cause. If you understand the foundational mechanics, you can reconstruct the solution anywhere.'
+        },
+        failure: {
+          cageTitle: '"A Mistake Is Permanent Shame—Hide It And Play Safe."',
+          cageDesc: 'Fear of red ink paralyzes experimentation. Young people learn to avoid hard questions and never attempt anything where the outcome isn\'t guaranteed.',
+          unboundTitle: '"Failure Is Raw Experimental Data—Iterate Faster."',
+          unboundDesc: 'In science and engineering, a broken prototype reveals exactly where reality pushes back. We celebrate honest errors that sharpen our models.'
+        },
+        agency: {
+          cageTitle: '"Wait For Authorities Or Outsiders To Fix Your Community."',
+          cageDesc: 'Learned helplessness convinces capable youth that real innovation only happens elsewhere, turning potential builders into passive consumers.',
+          unboundTitle: '"Own The Problem And Engineer The Solution Locally."',
+          unboundDesc: 'Whether in Skardu, Gilgit, Islamabad, or beyond, agency begins the moment you stop waiting for permission and start building with rigor.'
+        }
+      };
+
+      const dimTabs = document.querySelectorAll('.dim-tab');
+      const cageTitleEl = document.getElementById('cage-title');
+      const cageDescEl = document.getElementById('cage-desc');
+      const unboundTitleEl = document.getElementById('unbound-title');
+      const unboundDescEl = document.getElementById('unbound-desc');
+
+      dimTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-dim');
+          const content = dimensionData[key];
+          if (!content) return;
+
+          // Update active button styles
+          dimTabs.forEach(btn => {
+            btn.classList.remove('bg-obsidian', 'text-chalk');
+            btn.classList.add('bg-chalk', 'text-obsidian', 'border', 'border-obsidian/20');
+          });
+          tab.classList.remove('bg-chalk', 'text-obsidian', 'border', 'border-obsidian/20');
+          tab.classList.add('bg-obsidian', 'text-chalk');
+
+          // Update plate text
+          cageTitleEl.textContent = content.cageTitle;
+          cageDescEl.textContent = content.cageDesc;
+          unboundTitleEl.textContent = content.unboundTitle;
+          unboundDescEl.textContent = content.unboundDesc;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. EXPANDABLE MANIFESTO THESES (ACCORDION)
+         ---------------------------------------------------------------------- */
+      const thesisTriggers = document.querySelectorAll('.thesis-trigger');
+
+      thesisTriggers.forEach((trigger, index) => {
+        // Open Thesis 01 by default for immediate readability
+        if (index === 0) {
+          const firstBody = trigger.nextElementSibling;
+          const firstIcon = trigger.querySelector('.thesis-icon');
+          firstBody.classList.remove('hidden');
+          firstIcon.textContent = '−';
+        }
+
+        trigger.addEventListener('click', () => {
+          const body = trigger.nextElementSibling;
+          const icon = trigger.querySelector('.thesis-icon');
+          const isOpen = !body.classList.contains('hidden');
+
+          if (isOpen) {
+            body.classList.add('hidden');
+            icon.textContent = '+';
+          } else {
+            body.classList.remove('hidden');
+            icon.textContent = '−';
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE FIELD CREDENTIAL GENERATOR & CLIPBOARD COPY
+         ---------------------------------------------------------------------- */
+      const pledgeForm = document.getElementById('pledge-form');
+      const pledgeNameInput = document.getElementById('pledge-name');
+      const pledgeRoleSelect = document.getElementById('pledge-role');
+      const pledgeLocationInput = document.getElementById('pledge-location');
+      const pledgeQuestionInput = document.getElementById('pledge-question');
+      const copyPledgeBtn = document.getElementById('copy-pledge-btn');
+      const feedbackBanner = document.getElementById('pledge-feedback');
+
+      const cardName = document.getElementById('card-name');
+      const cardRole = document.getElementById('card-role');
+      const cardLocation = document.getElementById('card-location');
+      const cardMandate = document.getElementById('card-mandate');
+      const cardSerial = document.getElementById('card-serial');
+
+      function showFeedback(message) {
+        feedbackBanner.textContent = message;
+        feedbackBanner.classList.remove('hidden');
+        setTimeout(() => {
+          feedbackBanner.classList.add('hidden');
+        }, 4000);
+      }
+
+      function generateDeterministicSerial(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash) + str.charCodeAt(i);
+          hash |= 0;
+        }
+        const num = Math.abs(hash % 9000) + 1000;
+        return `RR-2026-${num}`;
+      }
+
+      function updateCredentialCard() {
+        const rawName = pledgeNameInput.value.trim() || 'UNBOUND THINKER';
+        const rawRole = pledgeRoleSelect.value;
+        const rawLoc = pledgeLocationInput.value.trim() || 'BALTISTAN / PAKISTAN';
+        const rawMandate = pledgeQuestionInput.value.trim();
+
+        cardName.textContent = rawName.toUpperCase();
+        cardRole.textContent = rawRole;
+        cardLocation.textContent = rawLoc.toUpperCase();
+        cardMandate.textContent = rawMandate
+          ? `"${rawMandate}"`
+          : '"Question everything. Memorize nothing. Build from first principles."';
+        cardSerial.textContent = generateDeterministicSerial(rawName + rawLoc);
+      }
+
+      // Live preview updates while typing
+      [pledgeNameInput, pledgeRoleSelect, pledgeLocationInput, pledgeQuestionInput].forEach(el => {
+        el.addEventListener('input', updateCredentialCard);
+      });
+
+      pledgeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateCredentialCard();
+        showFeedback(`Credential ${cardSerial.textContent} issued for ${cardName.textContent}. Welcome to Riot & Rigor.`);
+      });
+
+      // Safe clipboard copy compatible with GitHub Pages & iFrames
+      copyPledgeBtn.addEventListener('click', () => {
+        updateCredentialCard();
+        const pledgeText = `I stand with RIOT & RIGOR (Next Gen Initiative) — breaking the cage of rote conformity through first-principles logic and fearless questioning. [${cardSerial.textContent} // ${cardName.textContent} — ${cardLocation.textContent}]`;
+
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = pledgeText;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          showFeedback('Pledge statement copied to clipboard. Share it to spark the movement.');
+        } catch (err) {
+          showFeedback('Credential ready above — screenshot or share your serial pass.');
+        }
+        document.body.removeChild(tempTextarea);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SCROLL REVEAL OBSERVER
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal-up');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      /* ----------------------------------------------------------------------
+         7. HERO INTERACTIVE BLUEPRINT TENSION CANVAS
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('hero-grid-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let mouse = { x: -9999, y: -9999 };
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function drawGrid() {
+        ctx.clearRect(0, 0, width, height);
+        const spacing = 56;
+        const influenceRadius = 170;
+
+        for (let x = 0; x <= width + spacing; x += spacing) {
+          for (let y = 0; y <= height + spacing; y += spacing) {
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            let offsetX = 0;
+            let offsetY = 0;
+            let isActivated = false;
+
+            if (dist < influenceRadius && dist > 0) {
+              const force = (1 - dist / influenceRadius) * 14;
+              // Push nodes outward like breaking a rigid cage grid
+              offsetX = -(dx / dist) * force;
+              offsetY = -(dy / dist) * force;
+              isActivated = true;
+            }
+
+            const drawX = x + offsetX;
+            const drawY = y + offsetY;
+
+            // Draw subtle crosshair nodes
+            ctx.fillStyle = isActivated ? 'rgba(230, 57, 38, 0.85)' : 'rgba(244, 241, 234, 0.16)';
+            ctx.fillRect(drawX - 1.5, drawY - 1.5, 3, 3);
+
+            // Connect horizontally & vertically with hairline blueprint strokes
+            if (x + spacing <= width + spacing) {
+              ctx.beginPath();
+              ctx.moveTo(drawX, drawY);
+              ctx.lineTo(x + spacing, y);
+              ctx.strokeStyle = isActivated ? 'rgba(56, 189, 248, 0.22)' : 'rgba(244, 241, 234, 0.04)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(drawGrid);
+      }
+
+      drawGrid();
+    });
+  </script>
+</body>
+</html>
